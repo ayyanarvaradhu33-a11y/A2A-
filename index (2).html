@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A2Z Fitness Studio — Acharapakkam</title>
+<meta name="description" content="A2Z Fitness Studio in Acharapakkam. Strength training, conditioning and personal coaching, open six days a week." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>/* ---------- tokens ---------- */
+:root {
+  --ink: #14161a;
+  --surface: #1d2026;
+  --surface-2: #262a31;
+  --line: #33373f;
+  --chalk: #f4f0e8;
+  --steel: #8b8f98;
+  --ember: #ff4d1c;
+  --ember-dim: #c43a14;
+  --pulse-green: #35d07f;
+
+  --display: 'Anton', 'Impact', sans-serif;
+  --body: 'Inter', -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+
+  --container: 1180px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--chalk);
+  font-family: var(--body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; letter-spacing: 0.01em; }
+p { margin: 0; }
+
+.grain {
+  position: fixed; inset: 0; pointer-events: none; z-index: 999; opacity: 0.035; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin: 0 0 0.9rem;
+}
+
+/* ---------- nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(20, 22, 26, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: var(--container); margin: 0 auto; padding: 1rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+}
+.brand {
+  font-family: var(--display); font-size: 1.4rem; letter-spacing: 0.02em;
+  display: flex; flex-direction: column; line-height: 1;
+}
+.brand span {
+  font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.14em; color: var(--steel); margin-top: 2px;
+}
+.brand.small { font-size: 1.1rem; }
+.nav-links { display: flex; gap: 2rem; font-size: 0.88rem; font-weight: 500; }
+.nav-links a { color: var(--steel); transition: color 0.2s; }
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--chalk); }
+.nav-call {
+  display: flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.78rem;
+  border: 1px solid var(--line); padding: 0.5rem 0.85rem; border-radius: 100px; white-space: nowrap;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--steel); flex-shrink: 0; }
+.dot.is-open { background: var(--pulse-green); box-shadow: 0 0 0 0 rgba(53,208,127,0.6); animation: dot-pulse 1.8s infinite; }
+.dot.is-closed { background: var(--steel); }
+@keyframes dot-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(53,208,127,0.5); }
+  70% { box-shadow: 0 0 0 6px rgba(53,208,127,0); }
+  100% { box-shadow: 0 0 0 0 rgba(53,208,127,0); }
+}
+
+/* ---------- hero ---------- */
+.hero { max-width: var(--container); margin: 0 auto; padding: 4.5rem 1.5rem 0; position: relative; }
+.hero-inner { max-width: 640px; }
+.hero-title {
+  font-size: clamp(2.8rem, 8vw, 5.6rem);
+  line-height: 0.94;
+  text-transform: uppercase;
+}
+.ember-text { color: var(--ember); }
+.hero-sub {
+  font-size: 1.05rem; color: var(--steel); max-width: 480px; margin: 1.6rem 0 2.2rem;
+}
+.hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.9rem 1.6rem; border-radius: 4px; font-weight: 700; font-size: 0.92rem;
+  letter-spacing: 0.02em; transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+  border: 1px solid transparent; cursor: pointer;
+}
+.btn-primary { background: var(--ember); color: var(--ink); }
+.btn-primary:hover, .btn-primary:focus-visible { background: #ff6a3d; transform: translateY(-1px); }
+.btn-ghost { border-color: var(--line); color: var(--chalk); }
+.btn-ghost:hover, .btn-ghost:focus-visible { border-color: var(--ember); color: var(--ember); }
+.btn:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+
+.pulse-wrap { margin-top: 3rem; position: relative; }
+.pulse-svg { width: 100%; height: 120px; display: block; }
+.pulse-baseline { stroke: var(--line); stroke-width: 1; }
+.pulse-line {
+  fill: none; stroke: var(--ember); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;
+  filter: drop-shadow(0 0 6px rgba(255,77,28,0.5));
+  stroke-dasharray: 3000;
+  stroke-dashoffset: 3000;
+  animation: draw-pulse 2.6s ease-out forwards 0.3s;
+}
+@keyframes draw-pulse { to { stroke-dashoffset: 0; } }
+.pulse-labels {
+  display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.68rem; color: var(--steel);
+  margin-top: 0.4rem; padding: 0 2px;
+}
+
+/* ---------- ticker ---------- */
+.ticker {
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  overflow: hidden; margin-top: 3.5rem; background: var(--surface);
+}
+.ticker-track {
+  display: flex; gap: 1.2rem; white-space: nowrap; width: max-content;
+  padding: 0.75rem 0; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em;
+  color: var(--steel); animation: ticker-scroll 28s linear infinite;
+}
+.ticker-track span:nth-child(2n) { color: var(--ember); }
+@keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ---------- sections ---------- */
+main > section { max-width: var(--container); margin: 0 auto; padding: 6rem 1.5rem; }
+.section-head { max-width: 560px; margin-bottom: 3rem; }
+.section-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); text-transform: uppercase; }
+.section-sub { color: var(--steel); margin-top: 0.75rem; font-size: 0.95rem; }
+
+/* about */
+.about-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.about-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.8rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.about-card:hover { border-color: var(--ember); transform: translateY(-3px); }
+.about-num { font-family: var(--mono); color: var(--ember); font-size: 0.85rem; }
+.about-card h3 { font-family: var(--body); font-size: 1.1rem; font-weight: 700; margin: 0.9rem 0 0.5rem; }
+.about-card p { color: var(--steel); font-size: 0.92rem; }
+
+/* programs */
+.program-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.program-card {
+  position: relative; padding: 2rem 1.6rem; border-radius: 8px; background: linear-gradient(155deg, var(--surface), var(--surface-2));
+  border: 1px solid var(--line); overflow: hidden; transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.program-card::before {
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 0.25s ease;
+  background: radial-gradient(circle at 20% 0%, rgba(255,77,28,0.16), transparent 60%);
+}
+.program-card:hover { transform: translateY(-4px); border-color: var(--ember-dim); }
+.program-card:hover::before { opacity: 1; }
+.program-card h3 { font-family: var(--body); font-weight: 700; font-size: 1.15rem; margin-bottom: 0.6rem; position: relative; }
+.program-card p { color: var(--steel); font-size: 0.92rem; position: relative; }
+
+/* schedule */
+.schedule-row {
+  display: grid; grid-template-columns: 90px 1fr 130px; align-items: center; gap: 1.2rem;
+  padding: 0.85rem 0; border-bottom: 1px solid var(--line);
+}
+.schedule-row:last-child { border-bottom: none; }
+.schedule-day { font-family: var(--mono); font-size: 0.82rem; color: var(--chalk); }
+.schedule-row.is-closed .schedule-day { color: var(--steel); }
+.schedule-svg { width: 100%; height: 34px; display: block; }
+.schedule-svg .row-line { fill: none; stroke: var(--ember); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+.schedule-row.is-closed .row-line { stroke: var(--line); }
+.schedule-hours { font-family: var(--mono); font-size: 0.76rem; color: var(--steel); text-align: right; }
+
+/* review */
+.review { text-align: center; }
+.review-card { max-width: 640px; margin: 0 auto; }
+.review-quote { font-family: var(--display); font-size: clamp(1.6rem, 4vw, 2.4rem); text-transform: uppercase; line-height: 1.15; }
+.review-attrib { margin-top: 1.2rem; color: var(--steel); font-family: var(--mono); font-size: 0.8rem; }
+
+/* location + form */
+.location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; }
+.location-info h2 { font-size: clamp(1.7rem, 3.5vw, 2.2rem); text-transform: uppercase; margin-bottom: 1rem; }
+.addr { color: var(--steel); margin-bottom: 1.8rem; }
+.info-rows { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 2rem; }
+.info-row { display: flex; gap: 1rem; font-size: 0.92rem; border-bottom: 1px solid var(--line); padding-bottom: 0.9rem; }
+.info-label { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--steel); width: 90px; flex-shrink: 0; padding-top: 0.15rem; }
+
+.join-form {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 2.2rem;
+  display: flex; flex-direction: column; gap: 1.1rem;
+}
+.join-form h2 { font-size: 1.5rem; text-transform: uppercase; margin-bottom: 0.4rem; }
+.join-form label { display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.82rem; color: var(--steel); font-weight: 500; }
+.join-form input, .join-form select {
+  background: var(--ink); border: 1px solid var(--line); border-radius: 5px; padding: 0.75rem 0.9rem;
+  color: var(--chalk); font-family: var(--body); font-size: 0.95rem;
+}
+.join-form input:focus, .join-form select:focus { outline: none; border-color: var(--ember); }
+.join-form .btn { margin-top: 0.5rem; }
+.form-status { font-family: var(--mono); font-size: 0.8rem; min-height: 1.1em; }
+.form-status.ok { color: var(--pulse-green); }
+.form-status.err { color: var(--ember); }
+
+/* footer */
+.footer { border-top: 1px solid var(--line); padding: 2rem 1.5rem; }
+.footer-inner { max-width: var(--container); margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.footer-note { color: var(--steel); font-family: var(--mono); font-size: 0.75rem; }
+
+/* ---------- reveal on scroll ---------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+.about-card.reveal, .program-card.reveal { transition-delay: var(--delay, 0s); }
+
+/* ---------- responsive ---------- */
+@media (max-width: 860px) {
+  .nav-links { display: none; }
+  .about-grid, .program-grid { grid-template-columns: 1fr; }
+  .location-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .schedule-row { grid-template-columns: 70px 1fr 100px; gap: 0.7rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brand">A2Z<span>FITNESS STUDIO</span></a>
+    <nav class="nav-links">
+      <a href="#programs">Programs</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#location">Location</a>
+      <a href="#join">Join</a>
+    </nav>
+    <a href="tel:+916385906099" class="nav-call">
+      <span class="dot" id="nav-status-dot"></span>
+      <span id="nav-status-text">Checking hours…</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Acharapakkam · Chennai–Trichy Hwy</p>
+      <h1 class="hero-title">THE GYM<br>RUNS ON<br><span class="ember-text">A PULSE.</span></h1>
+      <p class="hero-sub">Two sessions a day, six days a week. Morning batch before the heat, evening batch after work. No off-hours, no filler — just the hours the body actually shows up.</p>
+      <div class="hero-actions">
+        <a href="#join" class="btn btn-primary">Book a trial session</a>
+        <a href="tel:+916385906099" class="btn btn-ghost">Call +91 63859 06099</a>
+      </div>
+    </div>
+    <div class="pulse-wrap" aria-hidden="true">
+      <svg class="pulse-svg" viewBox="0 0 1000 140" preserveAspectRatio="none">
+        <line x1="0" y1="70" x2="1000" y2="70" class="pulse-baseline" />
+        <path id="hero-pulse-path" class="pulse-line" />
+      </svg>
+      <div class="pulse-labels">
+        <span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>STRENGTH TRAINING</span><span>·</span>
+      <span>CONDITIONING</span><span>·</span>
+      <span>PERSONAL COACHING</span><span>·</span>
+      <span>OPEN MON – SAT</span><span>·</span>
+      <span>ACHARAPAKKAM</span><span>·</span>
+      <span>STRENGTH TRAINING</span><span>·</span>
+      <span>CONDITIONING</span><span>·</span>
+      <span>PERSONAL COACHING</span><span>·</span>
+      <span>OPEN MON – SAT</span><span>·</span>
+      <span>ACHARAPAKKAM</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about reveal">
+    <div class="section-head">
+      <p class="eyebrow">Why train here</p>
+      <h2>Small floor. Real coaching. No wasted motion.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <span class="about-num">01</span>
+        <h3>Hands-on coaching</h3>
+        <p>Every session is watched, not just supervised — form gets corrected before it becomes a habit.</p>
+      </div>
+      <div class="about-card reveal">
+        <span class="about-num">02</span>
+        <h3>Two windows, not one</h3>
+        <p>Train before work in the morning batch, or after work in the evening batch. Pick what your day allows.</p>
+      </div>
+      <div class="about-card reveal">
+        <span class="about-num">03</span>
+        <h3>On the highway, easy to reach</h3>
+        <p>Right on the Chennai–Trichy Highway in Zinna Nagar — easy in, easy out, before or after the commute.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMS -->
+  <section id="programs" class="programs reveal">
+    <div class="section-head">
+      <p class="eyebrow">Programs</p>
+      <h2>Pick a lane. Progress on it.</h2>
+    </div>
+    <div class="program-grid">
+      <div class="program-card reveal">
+        <h3>Strength &amp; Conditioning</h3>
+        <p>Free weights, machines and programmed progression for building real, usable strength.</p>
+      </div>
+      <div class="program-card reveal">
+        <h3>Fat Loss &amp; Fitness</h3>
+        <p>Structured conditioning work built around your current fitness level, not a generic template.</p>
+      </div>
+      <div class="program-card reveal">
+        <h3>Personal Coaching</h3>
+        <p>One-on-one attention on technique, load and pace for faster, safer progress.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule" class="schedule reveal">
+    <div class="section-head">
+      <p class="eyebrow">Weekly schedule</p>
+      <h2>The week, at a glance.</h2>
+      <p class="section-sub">Each line is a day. The spikes are when the floor is open — flat is rest.</p>
+    </div>
+    <div class="schedule-list" id="schedule-list"><!-- rows injected by script.js --></div>
+  </section>
+
+  <!-- REVIEW -->
+  <section class="review reveal">
+    <div class="review-card">
+      <p class="review-quote">“Very good environment &amp; good trainer.”</p>
+      <p class="review-attrib">— A2Z Fitness Studio, Google review</p>
+    </div>
+  </section>
+
+  <!-- LOCATION + CONTACT -->
+  <section id="location" class="location reveal">
+    <div class="location-grid">
+      <div class="location-info">
+        <p class="eyebrow">Find us</p>
+        <h2>Zinna Nagar, Acharapakkam</h2>
+        <p class="addr">Chennai – Trichy Hwy, Zinna Nagar,<br>Acharapakkam, Tamil Nadu 603301</p>
+        <div class="info-rows">
+          <div class="info-row">
+            <span class="info-label">Phone</span>
+            <a href="tel:+916385906099">+91 63859 06099</a>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Hours</span>
+            <span>Mon–Sat, 5:30–10 AM &amp; 4–9 PM</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Sunday</span>
+            <span>Closed</span>
+          </div>
+        </div>
+        <a class="btn btn-ghost" href="https://maps.google.com/?cid=17177087261191831470" target="_blank" rel="noopener">Get directions</a>
+      </div>
+
+      <form id="join" class="join-form" novalidate>
+        <p class="eyebrow">Start a trial</p>
+        <h2>Leave your number, we'll call you back.</h2>
+
+        <label>
+          Name
+          <input type="text" name="name" id="field-name" required autocomplete="name" />
+        </label>
+        <label>
+          Phone
+          <input type="tel" name="phone" id="field-phone" required autocomplete="tel" placeholder="e.g. 98765 43210" />
+        </label>
+        <label>
+          Goal
+          <select name="goal" id="field-goal">
+            <option value="Strength & conditioning">Strength &amp; conditioning</option>
+            <option value="Fat loss & fitness">Fat loss &amp; fitness</option>
+            <option value="Personal coaching">Personal coaching</option>
+            <option value="Not sure yet">Not sure yet</option>
+          </select>
+        </label>
+        <label>
+          Preferred batch
+          <select name="preferredTime" id="field-time">
+            <option value="Morning (5:30–10 AM)">Morning (5:30–10 AM)</option>
+            <option value="Evening (4–9 PM)">Evening (4–9 PM)</option>
+            <option value="Either">Either</option>
+          </select>
+        </label>
+
+        <button type="submit" class="btn btn-primary" id="submit-btn">Request a call back</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="brand small">A2Z<span>FITNESS STUDIO</span></span>
+    <span class="footer-note">Chennai – Trichy Hwy, Zinna Nagar, Acharapakkam, Tamil Nadu 603301</span>
+  </div>
+</footer>
+
+<script>// A2Z Fitness Studio — frontend behaviour
+
+const HOURS = {
+  0: [], // Sunday
+  1: [[5.5, 10], [16, 21]],
+  2: [[5.5, 10], [16, 21]],
+  3: [[5.5, 10], [16, 21]],
+  4: [[5.5, 10], [16, 21]],
+  5: [[5.5, 10], [16, 21]],
+  6: [[5.5, 10], [16, 21]],
+};
+const DAY_NAMES = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+
+/**
+ * Build an SVG path string that looks like a heartbeat monitor:
+ * flat baseline, with a small "QRS" spike cluster during each open block.
+ * @param {[number, number][]} blocks - open intervals in decimal hours (0-24)
+ * @param {number} width - viewBox width
+ * @param {number} baseline - y value of the flat line
+ * @param {number} amplitude - height of the spikes
+ */
+function buildPulsePath(blocks, width = 1000, baseline = 70, amplitude = 34) {
+  const hourToX = (h) => (h / 24) * width;
+  let d = `M0,${baseline}`;
+  let cursor = 0;
+
+  const sortedBlocks = [...blocks].sort((a, b) => a[0] - b[0]);
+
+  sortedBlocks.forEach(([openH, closeH]) => {
+    const startX = hourToX(openH);
+    const endX = hourToX(closeH);
+
+    // flat run up to the block
+    if (startX > cursor) d += ` L${startX.toFixed(1)},${baseline}`;
+
+    // heartbeat blips across the block width
+    const blockWidth = endX - startX;
+    const blipWidth = 26;
+    const blipCount = Math.max(2, Math.floor(blockWidth / blipWidth));
+    const step = blockWidth / blipCount;
+    let x = startX;
+
+    for (let i = 0; i < blipCount; i++) {
+      const small = amplitude * 0.35;
+      d += ` L${(x + step * 0.18).toFixed(1)},${(baseline - small).toFixed(1)}`;
+      d += ` L${(x + step * 0.32).toFixed(1)},${(baseline + amplitude).toFixed(1)}`;
+      d += ` L${(x + step * 0.48).toFixed(1)},${(baseline - amplitude * 1.15).toFixed(1)}`;
+      d += ` L${(x + step * 0.64).toFixed(1)},${(baseline + small * 0.6).toFixed(1)}`;
+      d += ` L${(x + step * 0.82).toFixed(1)},${baseline.toFixed(1)}`;
+      x += step;
+    }
+
+    d += ` L${endX.toFixed(1)},${baseline}`;
+    cursor = endX;
+  });
+
+  if (cursor < width) d += ` L${width},${baseline}`;
+  return d;
+}
+
+// ---- Hero pulse (today's schedule) ----
+function paintHeroPulse() {
+  const today = new Date().getDay();
+  const path = document.getElementById("hero-pulse-path");
+  if (path) path.setAttribute("d", buildPulsePath(HOURS[today]));
+}
+
+// ---- Weekly schedule rows ----
+function paintScheduleRows() {
+  const list = document.getElementById("schedule-list");
+  if (!list) return;
+  const today = new Date().getDay();
+
+  const rowsHtml = [1, 2, 3, 4, 5, 6, 0].map((day) => {
+    const blocks = HOURS[day];
+    const closed = blocks.length === 0;
+    const hoursLabel = closed
+      ? "Closed"
+      : blocks.map(([o, c]) => `${formatHour(o)}–${formatHour(c)}`).join(" · ");
+    const path = closed ? "M0,17 L1000,17" : buildPulsePath(blocks, 1000, 17, 13);
+    const todayClass = day === today ? " is-today" : "";
+
+    return `
+      <div class="schedule-row ${closed ? "is-closed" : ""}${todayClass}">
+        <span class="schedule-day">${DAY_NAMES[day]}</span>
+        <svg class="schedule-svg" viewBox="0 0 1000 34" preserveAspectRatio="none">
+          <path class="row-line" d="${path}" />
+        </svg>
+        <span class="schedule-hours">${hoursLabel}</span>
+      </div>`;
+  }).join("");
+
+  list.innerHTML = rowsHtml;
+}
+
+function formatHour(h) {
+  const hour24 = Math.floor(h);
+  const minute = Math.round((h - hour24) * 60);
+  const period = hour24 >= 12 ? "PM" : "AM";
+  let hour12 = hour24 % 12;
+  if (hour12 === 0) hour12 = 12;
+  return minute === 0 ? `${hour12} ${period}` : `${hour12}:${minute.toString().padStart(2, "0")} ${period}`;
+}
+
+// ---- Live open/closed status (asks the backend; falls back to local calc) ----
+function computeLocalStatus() {
+  const now = new Date();
+  const day = now.getDay();
+  const decimalHour = now.getHours() + now.getMinutes() / 60;
+  const blocks = HOURS[day];
+  const openBlock = blocks.find(([o, c]) => decimalHour >= o && decimalHour < c);
+  if (openBlock) return { open: true, message: `Open now — closes ${formatHour(openBlock[1])}` };
+  return { open: false, message: "Closed now" };
+}
+
+async function paintStatus() {
+  const dot = document.getElementById("nav-status-dot");
+  const text = document.getElementById("nav-status-text");
+  if (!dot || !text) return;
+
+  let status;
+  try {
+    const res = await fetch("/api/status");
+    if (!res.ok) throw new Error("bad response");
+    status = await res.json();
+  } catch {
+    status = computeLocalStatus(); // works even without the backend running
+  }
+
+  dot.classList.toggle("is-open", status.open);
+  dot.classList.toggle("is-closed", !status.open);
+  text.textContent = status.message;
+}
+
+// ---- Scroll reveal ----
+function initReveal() {
+  const items = document.querySelectorAll(".reveal");
+  const cardGroups = document.querySelectorAll(".about-grid, .program-grid");
+  cardGroups.forEach((group) => {
+    [...group.children].forEach((child, i) => child.style.setProperty("--delay", `${i * 0.08}s`));
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  items.forEach((el) => observer.observe(el));
+}
+
+// ---- Contact form ----
+function initForm() {
+  const form = document.getElementById("join");
+  const statusEl = document.getElementById("form-status");
+  const submitBtn = document.getElementById("submit-btn");
+  if (!form) return;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    statusEl.textContent = "";
+    statusEl.className = "form-status";
+
+    const payload = {
+      name: document.getElementById("field-name").value.trim(),
+      phone: document.getElementById("field-phone").value.trim(),
+      goal: document.getElementById("field-goal").value,
+      preferredTime: document.getElementById("field-time").value,
+    };
+
+    if (!payload.name || !payload.phone) {
+      statusEl.textContent = "Please add your name and phone number.";
+      statusEl.classList.add("err");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+
+      if (!res.ok) throw new Error(data.error || "Something went wrong.");
+
+      statusEl.textContent = data.message || "Thanks — we'll call you back shortly.";
+      statusEl.classList.add("ok");
+      form.reset();
+    } catch (err) {
+      // Also covers the case where this page is opened directly as a file,
+      // with no backend running to receive the request.
+      statusEl.textContent = "Couldn't reach the server — call us directly at +91 63859 06099.";
+      statusEl.classList.add("err");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Request a call back";
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  paintHeroPulse();
+  paintScheduleRows();
+  paintStatus();
+  initReveal();
+  initForm();
+  setInterval(paintStatus, 60000); // keep the OPEN/CLOSED badge accurate
+});
+</script>
+</body>
+</html>
